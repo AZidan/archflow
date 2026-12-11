@@ -77,7 +77,11 @@
     }
     .wrap { max-width: 46rem; margin: 0 auto; padding: 0 1.5rem; }
 
-    nav {
+    /* body > nav, not nav: the "Keep reading" block at the foot of every article
+       is also a <nav>, and a bare `nav` selector made it a second sticky,
+       translucent bar with the site nav's background and bottom border, which
+       read as a white panel with no padding. */
+    body > nav {
       position: sticky; top: 0; z-index: 50;
       background: var(--nav-bg);
       border-bottom: 1px solid var(--nav-border);
@@ -182,6 +186,18 @@
       border: 1px solid rgb(var(--c-border) / .6); border-radius: .75rem;
       background: rgb(var(--c-card));
     }
+    /* Screenshots in the article body (markdown images). Without this they
+       rendered at their natural pixel width, so a 1200px capture ran past the
+       46rem column and off the edge of the screen, and on a 2x display was
+       stretched past its real resolution. max-width keeps every image inside
+       the column on any screen; height:auto keeps the aspect ratio. */
+    article img {
+      display: block; max-width: 100%; height: auto;
+      margin: 0 auto;
+      border: 1px solid rgb(var(--c-border) / .6); border-radius: .75rem;
+      background: rgb(var(--c-card));
+    }
+    article p:has(> img:only-child) { margin-bottom: .5rem; }
     article figcaption {
       margin-top: .5rem; font-size: .8125rem; color: rgb(var(--c-text-3)); text-align: center;
     }
@@ -189,14 +205,25 @@
        h2's own rule. When they're adjacent, let the <hr> be the only line. */
     article hr + h2 { border-top: 0; padding-top: 0; margin-top: 0; }
 
-    .more { margin-top: 3.5rem; }
+    /* A deliberate card, padded on every side, so its heading, lists and install
+       line sit inside it rather than against its edge. */
+    .more {
+      margin-top: 3.5rem; padding: 1.75rem 2rem 1.5rem;
+      background: rgb(var(--c-card));
+      border: 1px solid rgb(var(--c-border) / .6); border-radius: .75rem;
+    }
+    /* The card is its own separator, so its h2 drops the article h2's rule. */
+    .more h2 { margin-top: 0; padding-top: 0; border-top: 0; }
+    @media (max-width: 40rem) {
+      .more { padding: 1.25rem 1.25rem 1rem; }
+    }
     .more-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 0 2rem; }
     .more-label {
       font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; margin: 0 0 .5rem;
       color: rgb(var(--c-text-3)); font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     }
     .more ul { list-style: none; padding-left: 0; }
-    .more-install { margin-top: .5rem; }
+    .more-install { margin: .5rem 0 0; }
 
     footer {
       border-top: 1px solid rgb(var(--c-border) / .55); padding: 2rem 0;
