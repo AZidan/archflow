@@ -3,26 +3,27 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Archflow Studio: your coding agent, run from a board</title>
+  <title>Archflow Studio: run Claude Code and other coding agents from a board</title>
   <meta name="description" content="Point it at the codebase you already have. Studio reads it, turns it into a roadmap, releases and stories, and puts 17 specialized agents to work on them. Plans, contracts and decisions live as files in your repo, so nothing resets when the session does. The Archflow framework is free and MIT. For Claude Code, OpenAI Codex, GitHub Copilot CLI, Cursor, Gemini CLI and OpenCode.">
-  <meta property="og:title" content="Archflow Studio: your coding agent, run from a board">
+  <meta property="og:title" content="Archflow Studio: run Claude Code and other coding agents from a board">
   <meta property="og:description" content="A repo becomes a roadmap, releases and stories; 17 specialized agents work through them, handing off as files in your repo. Runs on Claude Code, OpenAI Codex, GitHub Copilot CLI, Cursor, Gemini CLI (enterprise/API) and OpenCode.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://archflowai.dev">
   <!-- Wide card carrying the product, not the mark: a launch share should show
-       the board. 1280x720 is already the right shape, so nothing letterboxes.
+       the board. studio-poster.jpg is 1200x750, so the size tags say that.
        (Was a 520x520 logo on `summary`, which shrank every share to an icon.) -->
   <meta property="og:image" content="https://archflowai.dev/assets/video/studio-poster.jpg">
-  <meta property="og:image:width" content="1280">
-  <meta property="og:image:height" content="720">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="750">
   <meta property="og:image:alt" content="Archflow Studio: a release board with stories moving through ready, in progress and done">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://archflowai.dev/assets/video/studio-poster.jpg">
   <meta name="twitter:image:alt" content="Archflow Studio: a release board with stories moving through ready, in progress and done">
-  <meta name="twitter:title" content="Archflow Studio: your coding agent, run from a board">
+  <meta name="twitter:title" content="Archflow Studio: run Claude Code and other coding agents from a board">
   <meta name="twitter:description" content="A repo becomes a roadmap, releases and stories; 17 specialized agents work through them, handing off as files in your repo. Runs on Claude Code, OpenAI Codex, GitHub Copilot CLI, Cursor, Gemini CLI (enterprise/API) and OpenCode.">
-  <!-- Canonical: azidan.github.io/archflow/ 301s here, but Google still has the
-       old URL indexed. This consolidates the two faster than the redirect alone. -->
+  <!-- Canonical: azidan.github.io/archflow/ redirects here (GitHub serves that as a
+       302, checked 2026-12-11, and the repo cannot change it), and Google still has
+       the old URL indexed. This tag is what consolidates the two. -->
   <link rel="canonical" href="https://archflowai.dev/">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
@@ -101,6 +102,8 @@
         "isAccessibleForFree": true,
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
         "codeRepository": "https://github.com/AZidan/archflow",
+        "alternateName": "AZidan/archflow",
+        "sameAs": ["https://github.com/AZidan/archflow"],
         "author": { "@type": "Person", "name": "Abd Allah Zidan" }
       },
       {
@@ -127,7 +130,7 @@
             "name": "How is this different from BMAD or gstack?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Less than either author would like. All three are MIT, and all three turn a coding agent into named specialists with gates between them. Archflow makes one different bet: it reads the codebase you already have, once, up front, keeps what it finds in the repo as a roadmap, a release, a contract and a history, and shows you that plan on a board. BMAD and gstack are bigger, older in the market, and better documented by third parties. If you have no code yet and want the most-travelled path, BMAD is a good choice. If you have a codebase, this is the one built for it. The honest version of each comparison, including where they win, is written up in full: Archflow vs BMAD-METHOD: Just-in-time investigation versus upfront extraction into durable plan state. Archflow vs gstack: A plan that follows the person versus a plan that follows the repo. Archflow vs GSD: A codebase description versus artifacts the agents are bound to."
+              "text": "Less than either author would like. All three are MIT, and all three turn a coding agent into named specialists with gates between them. Archflow makes one different bet: it reads the codebase you already have, once, up front, keeps what it finds in the repo as a roadmap, a release, a contract and a history, and shows you that plan on a board. BMAD and gstack are bigger, older in the market, and better documented by third parties. If you have no code yet and want the most-travelled path, BMAD is a good choice. If you have a codebase, this is the one built for it. The honest version of each comparison, including where they win, is written up in full: Archflow vs BMAD-METHOD: Just-in-time investigation versus upfront extraction into durable plan state. Archflow vs gstack: A plan that follows the person versus a plan that follows the repo. Archflow vs GSD: A codebase description versus artifacts the agents are bound to. A Spec Kit alternative for existing codebases: For when you need the plan your code already implies, not a new spec."
             }
           }
         ]
@@ -1108,6 +1111,10 @@
                 <p class="text-text-primary text-sm font-500">Archflow vs GSD</p>
                 <p class="text-text-muted text-xs mt-1.5 leading-relaxed">A codebase description versus artifacts the agents are bound to.</p>
               </a>
+              <a href="compare/spec-kit-alternative/" class="rounded-xl border border-dark-700/60 bg-dark-800/50 p-4 hover:border-accent/40 transition-colors">
+                <p class="text-text-primary text-sm font-500">A Spec Kit alternative for existing codebases</p>
+                <p class="text-text-muted text-xs mt-1.5 leading-relaxed">For when you need the plan your code already implies, not a new spec.</p>
+              </a>
             </div>
           </div>
         </details>
@@ -1654,7 +1661,7 @@
       document.querySelectorAll('[data-ph]').forEach(function (el) {
         el.addEventListener('click', function () { cap(el.dataset.ph); });
       });
-      document.querySelectorAll('a[href^="guides/"]').forEach(function (a) {
+      document.querySelectorAll('a[href^="guides/"], a[href^="compare/"]').forEach(function (a) {
         a.addEventListener('click', function () { cap('guide_click', { guide: a.getAttribute('href') }); });
       });
 

@@ -176,3 +176,79 @@ def test_homepage_structured_data_version_matches_the_plugin():
     assert set(versions) == {plugin}, (
         f"homepage softwareVersion {versions} != plugin.json {plugin}; bump docs/index.html with the release"
     )
+
+
+# --------------------------------------------------------------------------
+# Search basics
+#
+# Until December 2026 only "/" carried the PostHog snippet, so no guide or
+# comparison page ever recorded a view; two comparison pages rendered two
+# <h1>s; and the sitemap had no lastmod. These keep each of those fixed.
+# --------------------------------------------------------------------------
+
+LAYOUT = DOCS / "_layouts" / "guide.html"
+ANALYTICS = DOCS / "_includes" / "analytics.html"
+SITEMAP = DOCS / "sitemap.xml"
+
+
+def published_pages():
+    """Every markdown page that renders with the guide layout, with its permalink."""
+    pages = {}
+    for top in PUBLISHED_MD:
+        for path in (DOCS / top).glob("*.md"):
+            front = yaml.safe_load(path.read_text().split("---", 2)[1])
+            pages[path] = front
+    return pages
+
+
+def test_every_guide_page_loads_analytics():
+    assert "{% include analytics.html %}" in LAYOUT.read_text(), (
+        "the guide layout no longer includes analytics.html, so guides and "
+        "comparison pages record no pageviews"
+    )
+
+
+def test_analytics_include_matches_the_homepage_project():
+    """index.html is not run through Jekyll, so it keeps its own copy of the key."""
+    def setting(name, text):
+        found = re.findall(rf"window\.{name}\s*=\s*'([^']+)'", text)
+        assert len(found) == 1, f"{name} should be set once, found {found}"
+        return found[0]
+
+    home, inc = INDEX.read_text(), ANALYTICS.read_text()
+    for name in ("POSTHOG_KEY", "POSTHOG_HOST"):
+        assert setting(name, home) == setting(name, inc), (
+            f"{name} differs between docs/index.html and docs/_includes/analytics.html"
+        )
+    assert "persistence: 'memory'" in inc, "the include must stay cookie-free like the homepage"
+
+
+def test_markdown_pages_have_no_h1_of_their_own():
+    """The layout renders the h1 from `heading` or `title`. A "# " line is a second one."""
+    for path in published_pages():
+        in_code = False
+        for line in path.read_text().split("---", 2)[2].splitlines():
+            if line.startswith("```"):
+                in_code = not in_code
+            if not in_code and line.startswith("# "):
+                raise AssertionError(
+                    f"{path.relative_to(DOCS)} has its own h1 ({line!r}); move it to `heading:`"
+                )
+
+
+def test_sitemap_lists_every_page_with_a_lastmod():
+    xml = SITEMAP.read_text()
+    entries = re.findall(r"<url>(.*?)</url>", xml, re.S)
+    locs = set()
+    for entry in entries:
+        loc = re.search(r"<loc>https://archflowai\.dev([^<]*)</loc>", entry)
+        assert loc, f"sitemap entry without an archflowai.dev loc: {entry.strip()!r}"
+        assert re.search(r"<lastmod>\d{4}-\d{2}-\d{2}</lastmod>", entry), (
+            f"{loc.group(1)} has no lastmod in sitemap.xml"
+        )
+        locs.add(loc.group(1))
+    assert "/" in locs
+    missing = sorted(
+        front["permalink"] for front in published_pages().values() if front["permalink"] not in locs
+    )
+    assert not missing, f"published pages missing from sitemap.xml: {missing}"

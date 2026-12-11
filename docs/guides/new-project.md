@@ -3,6 +3,9 @@ layout: guide
 title: "Starting a New Project"
 description: "Run /archflow:init on an empty repo and move from strategy through design, API contract, and implementation."
 permalink: /guides/new-project/
+image: "/assets/video/studio-idea-poster.jpg"
+image_width: 1152
+image_height: 720
 ---
 
 For a blank directory, or a repo with nothing in it yet. If you already have code, use

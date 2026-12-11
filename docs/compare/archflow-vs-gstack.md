@@ -3,9 +3,12 @@ layout: guide
 title: "Archflow vs gstack"
 description: "An honest comparison of two MIT frameworks that turn a coding agent into a team of specialists. gstack wins reach, review depth and the browser. Archflow reads the repository you already have — and keeps what it reads in the repo."
 permalink: /compare/archflow-vs-gstack/
+heading: "Archflow vs gstack: which one for a codebase you already have?"
+eyebrow: "Comparison"
+image: "/assets/video/studio-onboard-poster.jpg"
+image_width: 1152
+image_height: 720
 ---
-
-# Archflow vs gstack: which one for a codebase you already have?
 
 Both are MIT-licensed, both are six months old, and both turn an AI coding agent into a set of named
 specialists with a process between them. They overlap more than either author would like. This is

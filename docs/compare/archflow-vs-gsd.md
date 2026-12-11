@@ -6,6 +6,9 @@ eyebrow: "Comparison"
 description: "An honest comparison of two MIT spec-driven frameworks for Claude Code and other coding agents. GSD wins reach, community and lean context engineering. Archflow wins when the plan has to bind more than one agent and survive a night without you."
 permalink: /compare/archflow-vs-gsd/
 last_checked: "2026-12-11"
+image: "/assets/video/studio-release-poster.jpg"
+image_width: 1152
+image_height: 720
 ---
 
 GSD ("Get Shit Done") is the spec-driven workflow most Claude Code users meet first, and it earned
