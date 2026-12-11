@@ -5,6 +5,9 @@ heading: "How to run Claude Code overnight and wake up to work you can review"
 description: "What actually stops an unattended Claude Code run, how to set Claude Code up for one, and how /archflow:autopilot asks its questions before you leave, parks the ones it meets at 3am, and stops short of main."
 permalink: /guides/run-claude-code-overnight/
 last_checked: "2026-12-11"
+image: "/assets/video/studio-release-poster.jpg"
+image_width: 1152
+image_height: 720
 ---
 
 Leaving Claude Code to work while you sleep is easy to start and hard to get right. Most overnight
@@ -156,6 +159,25 @@ Its product, tech-stack and deployment choices matched about 90% of what I would
 Two honest readings of that number. It is better than I expected from an agent with no context, and
 it is one run on one small app. The other 10% is the reason autopilot asks you first: those are the
 decisions that are yours, and an agent that answers them for you is guessing, however well.
+
+---
+
+## What it costs in tokens
+
+There is no honest single number for a night, because the stories decide it: a release of three
+small fixes and a release of three new features cost very different amounts. What Archflow adds on
+top of the work itself is small and fixed.
+
+- **The always-loaded part is about 1,300 tokens.** That is `.archflow/instructions.md`, which is
+  injected on every session start, resume and compaction. A test in the repo fails if it grows past
+  1,600, so it cannot quietly creep up. Everything else (phase files, agent detail, the onboarding
+  stages) is read only when a step needs it.
+- **Navigation is where a long run spends most.** With the optional
+  [codemap](https://github.com/AZidan/codemap) index installed, agents look up a symbol or a file's
+  shape instead of reading whole files, which cuts navigation tokens by roughly 60 to 80% on a real
+  codebase. Without it everything still works; each story just reads more.
+- **It runs inside your coding agent.** A night's run counts against the same subscription limits
+  or API bill as the same work done by hand in that agent.
 
 ---
 

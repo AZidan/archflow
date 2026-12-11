@@ -10,9 +10,20 @@
   <meta property="og:description" content="{{ page.description }}">
   <meta property="og:type" content="article">
   <meta property="og:url" content="{{ site.url }}{{ site.baseurl }}{{ page.url }}">
-  <meta property="og:image" content="{{ site.url }}{{ site.baseurl }}/logo.png">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:image" content="{{ site.url }}{{ site.baseurl }}/logo.png">
+  <!-- Share image: a wide product frame, not the square logo, so a shared link
+       shows the board. A page can pick its own frame with `image`, `image_width`
+       and `image_height` in its front matter; the default is the Studio board. -->
+  {%- assign share_image = page.image | default: "/assets/video/studio-poster.jpg" %}
+  {%- assign share_w = page.image_width | default: 1200 %}
+  {%- assign share_h = page.image_height | default: 750 %}
+  <meta property="og:image" content="{{ site.url }}{{ site.baseurl }}{{ share_image }}">
+  <meta property="og:image:width" content="{{ share_w }}">
+  <meta property="og:image:height" content="{{ share_h }}">
+  <meta property="og:site_name" content="Archflow">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ page.title }} | Archflow">
+  <meta name="twitter:description" content="{{ page.description }}">
+  <meta name="twitter:image" content="{{ site.url }}{{ site.baseurl }}{{ share_image }}">
   <link rel="icon" type="image/png" sizes="32x32" href="{{ site.baseurl }}/favicon-32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="{{ site.baseurl }}/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -27,10 +38,9 @@
       } catch (e) {}
     })();
   </script>
-  {%- if page.last_checked %}
-  <!-- Article structured data, only on pages that set last_checked in their front
-       matter. Every value comes from the front matter, so it cannot disagree
-       with the visible page. -->
+  <!-- Article structured data on every guide and comparison page. Every value
+       comes from the front matter, so it cannot disagree with the visible page.
+       dateModified only appears where a page states when it was last checked. -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -38,13 +48,20 @@
     "headline": {{ page.heading | default: page.title | jsonify }},
     "description": {{ page.description | jsonify }},
     "url": {{ site.url | append: site.baseurl | append: page.url | jsonify }},
+    "image": {{ site.url | append: site.baseurl | append: share_image | jsonify }},
+    {%- if page.last_checked %}
     "dateModified": {{ page.last_checked | jsonify }},
+    {%- endif %}
     "author": { "@type": "Person", "name": "Abd Allah Zidan" },
     "publisher": { "@type": "Organization", "name": "Archflow", "url": "https://archflowai.dev/" },
-    "about": { "@type": "SoftwareApplication", "name": "Archflow", "url": "https://archflowai.dev/" }
+    "about": {
+      "@type": "SoftwareApplication",
+      "name": "Archflow",
+      "url": "https://archflowai.dev/",
+      "codeRepository": "https://github.com/AZidan/archflow"
+    }
   }
   </script>
-  {%- endif %}
   <!-- Same palette file the landing page uses -->
   <link rel="stylesheet" href="{{ site.baseurl }}/assets/theme.css">
   <style>
@@ -172,6 +189,15 @@
        h2's own rule. When they're adjacent, let the <hr> be the only line. */
     article hr + h2 { border-top: 0; padding-top: 0; margin-top: 0; }
 
+    .more { margin-top: 3.5rem; }
+    .more-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 0 2rem; }
+    .more-label {
+      font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; margin: 0 0 .5rem;
+      color: rgb(var(--c-text-3)); font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .more ul { list-style: none; padding-left: 0; }
+    .more-install { margin-top: .5rem; }
+
     footer {
       border-top: 1px solid rgb(var(--c-border) / .55); padding: 2rem 0;
       text-align: center; color: rgb(var(--c-text-3)); font-size: .875rem;
@@ -210,6 +236,33 @@
     <h1>{{ page.heading | default: page.title }}</h1>
     {% if page.description %}<p class="lede">{{ page.description }}</p>{% endif %}
     {{ content }}
+
+    <!-- Every guide and comparison links to every other one and to install, so no
+         page is a dead end and search engines can reach each page from any of
+         them. Built from site.pages, so a new page joins the list by itself. -->
+    {%- assign others = site.pages | where: "layout", "guide" | sort: "title" %}
+    <nav class="more" aria-label="More guides and comparisons">
+      <h2>Keep reading</h2>
+      <div class="more-cols">
+        <div>
+          <p class="more-label">Guides</p>
+          <ul>
+          {%- for p in others %}{% if p.url != page.url and p.url contains "/guides/" %}
+            <li><a href="{{ site.baseurl }}{{ p.url }}">{{ p.title }}</a></li>
+          {%- endif %}{% endfor %}
+          </ul>
+        </div>
+        <div>
+          <p class="more-label">Comparisons</p>
+          <ul>
+          {%- for p in others %}{% if p.url != page.url and p.url contains "/compare/" %}
+            <li><a href="{{ site.baseurl }}{{ p.url }}">{{ p.title }}</a></li>
+          {%- endif %}{% endfor %}
+          </ul>
+        </div>
+      </div>
+      <p class="more-install">Ready to try it? <a href="{{ site.baseurl }}/#install">Install Archflow</a>, free and MIT.</p>
+    </nav>
   </article>
 
   <footer>
@@ -239,5 +292,7 @@
     });
     prefersLight.addEventListener('change', syncLabel);
   </script>
+
+  {% include analytics.html %}
 </body>
 </html>

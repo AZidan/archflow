@@ -16,6 +16,8 @@
 
 **[▶ Watch the 59-second overview](https://www.youtube.com/watch?v=sc2qEDnDeP0)** · or the [3-minute onboarding run](https://archflowai.dev/#start) on a real codebase
 
+**Studio ships Studio:** 4 releases and 71 stories so far, planned and driven from its own board.
+
 </div>
 
 ---
@@ -244,7 +246,6 @@ open beside your work.
 /archflow:studio port 3457  # use a different port
 ```
 
-Studio is what ships Studio: 4 releases and 71 stories so far, planned and driven from its own board.
 It is marked beta because features are still landing, and because
 [what you tell us is missing](https://github.com/AZidan/archflow/issues) decides which land next.
 

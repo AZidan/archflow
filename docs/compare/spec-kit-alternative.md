@@ -6,6 +6,9 @@ eyebrow: "Comparison"
 description: "Spec Kit supports existing projects, but on purpose it does not reconstruct what your code already does. When that is the thing you need, here are the options, including Archflow, and when to stay with Spec Kit."
 permalink: /compare/spec-kit-alternative/
 last_checked: "2026-12-11"
+image: "/assets/video/studio-onboard-poster.jpg"
+image_width: 1152
+image_height: 720
 ---
 
 Spec Kit is GitHub's spec-driven development toolkit, MIT-licensed, with around 155,000 stars. If you

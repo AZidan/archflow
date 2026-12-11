@@ -3,9 +3,12 @@ layout: guide
 title: "Archflow vs BMAD-METHOD"
 description: "An honest comparison of two MIT phase-based AI development frameworks. BMAD wins reach, community and the from-scratch ceremony. Archflow reads the repository you already have — and shows you the plan it found."
 permalink: /compare/archflow-vs-bmad/
+heading: "Archflow vs BMAD-METHOD: which one for a codebase you already have?"
+eyebrow: "Comparison"
+image: "/assets/video/studio-onboard-poster.jpg"
+image_width: 1152
+image_height: 720
 ---
-
-# Archflow vs BMAD-METHOD: which one for a codebase you already have?
 
 Both are MIT-licensed, phase-based frameworks that turn an AI coding agent into a set of specialist
 roles with gates between them. They overlap more than either author would like. This is the honest

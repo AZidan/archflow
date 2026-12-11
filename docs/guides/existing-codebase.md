@@ -3,6 +3,9 @@ layout: guide
 title: "Onboarding an Existing Codebase"
 description: "How /archflow:onboard reads your code, imports context from your tools, and reconstructs the artifacts you never wrote down."
 permalink: /guides/existing-codebase/
+image: "/assets/video/studio-onboard-poster.jpg"
+image_width: 1152
+image_height: 720
 ---
 
 For a project that already has code, whether it's a mature product with docs and tickets, or
