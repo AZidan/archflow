@@ -275,6 +275,8 @@ not, you have lost ten minutes and you should go use gstack.
 
 *See also: [Archflow vs BMAD-METHOD]({{ site.baseurl }}/compare/archflow-vs-bmad/) — just-in-time investigation versus upfront extraction into durable plan state.*
 
+*And: [Archflow vs GSD]({{ site.baseurl }}/compare/archflow-vs-gsd/) — a codebase description versus artifacts the agents are bound to.*
+
 ---
 
 *Archflow is MIT and is built with itself — `.archflow/` is in its own repository. Windows is shipped

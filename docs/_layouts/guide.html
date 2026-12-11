@@ -5,9 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{{ page.title }} | Archflow</title>
   <meta name="description" content="{{ page.description }}">
+  <link rel="canonical" href="{{ site.url }}{{ site.baseurl }}{{ page.url }}">
   <meta property="og:title" content="{{ page.title }} | Archflow">
   <meta property="og:description" content="{{ page.description }}">
   <meta property="og:type" content="article">
+  <meta property="og:url" content="{{ site.url }}{{ site.baseurl }}{{ page.url }}">
   <meta property="og:image" content="{{ site.url }}{{ site.baseurl }}/logo.png">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:image" content="{{ site.url }}{{ site.baseurl }}/logo.png">
@@ -25,6 +27,24 @@
       } catch (e) {}
     })();
   </script>
+  {%- if page.last_checked %}
+  <!-- Article structured data, only on pages that set last_checked in their front
+       matter. Every value comes from the front matter, so it cannot disagree
+       with the visible page. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": {{ page.heading | default: page.title | jsonify }},
+    "description": {{ page.description | jsonify }},
+    "url": {{ site.url | append: site.baseurl | append: page.url | jsonify }},
+    "dateModified": {{ page.last_checked | jsonify }},
+    "author": { "@type": "Person", "name": "Abd Allah Zidan" },
+    "publisher": { "@type": "Organization", "name": "Archflow", "url": "https://archflowai.dev/" },
+    "about": { "@type": "SoftwareApplication", "name": "Archflow", "url": "https://archflowai.dev/" }
+  }
+  </script>
+  {%- endif %}
   <!-- Same palette file the landing page uses -->
   <link rel="stylesheet" href="{{ site.baseurl }}/assets/theme.css">
   <style>
@@ -183,8 +203,11 @@
   </nav>
 
   <article class="wrap">
-    <div class="eyebrow">Guide</div>
-    <h1>{{ page.title }}</h1>
+    <!-- eyebrow and heading are optional front matter. heading lets a page carry a
+         longer H1 than its <title> without a second "# " heading in the markdown,
+         which renders as a second h1. -->
+    <div class="eyebrow">{{ page.eyebrow | default: "Guide" }}</div>
+    <h1>{{ page.heading | default: page.title }}</h1>
     {% if page.description %}<p class="lede">{{ page.description }}</p>{% endif %}
     {{ content }}
   </article>

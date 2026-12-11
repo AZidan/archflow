@@ -242,6 +242,8 @@ not, you have lost ten minutes and you should go use BMAD.
 
 *See also: [Archflow vs gstack]({{ site.baseurl }}/compare/archflow-vs-gstack/) — a plan that follows the person versus a plan that follows the repo.*
 
+*And: [Archflow vs GSD]({{ site.baseurl }}/compare/archflow-vs-gsd/) — a codebase description versus artifacts the agents are bound to.*
+
 ---
 
 *Archflow is MIT and is built with itself — `.archflow/` is in its own repository. Windows is shipped
