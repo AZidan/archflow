@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
   Static on purpose. _config.yml sets `plugins: []` so jekyll-sitemap does not
-  run, and with five URLs a generated sitemap buys nothing a hand-edited one
+  run, and with ten URLs a generated sitemap buys nothing a hand-edited one
   does not. If the guide set grows past a handful, add jekyll-sitemap instead of
   maintaining this by hand.
 -->
@@ -38,6 +38,21 @@
   </url>
   <url>
     <loc>https://archflowai.dev/compare/archflow-vs-gstack/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://archflowai.dev/guides/run-claude-code-overnight/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://archflowai.dev/compare/archflow-vs-gsd/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://archflowai.dev/compare/spec-kit-alternative/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

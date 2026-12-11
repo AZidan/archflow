@@ -113,3 +113,5 @@ Read the gap report first, though. It usually reorders your priorities.
 
 - [Starting a new project](https://archflowai.dev/guides/new-project/)
 - [Taking a prototype to production](https://archflowai.dev/guides/prototype-to-product/)
+- [Running Claude Code overnight](https://archflowai.dev/guides/run-claude-code-overnight/): autopilot, once the repo is onboarded
+- [A Spec Kit alternative for existing codebases](https://archflowai.dev/compare/spec-kit-alternative/)
