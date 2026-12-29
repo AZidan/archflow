@@ -1,27 +1,28 @@
 ---
 layout: guide
 title: "Archflow vs BMAD-METHOD"
-description: "An honest comparison of two MIT phase-based AI development frameworks. BMAD wins reach, community and the from-scratch ceremony. Archflow reads the repository you already have — and shows you the plan it found."
+description: "Archflow and BMAD-METHOD compared for teams choosing a spec-driven workflow. Archflow reads the repository once and keeps the plan in Git. BMAD investigates per change and keeps setup light. Here is how to pick."
 permalink: /compare/archflow-vs-bmad/
 heading: "Archflow vs BMAD-METHOD: which one for a codebase you already have?"
 eyebrow: "Comparison"
+last_checked: "2026-12-30"
 image: "/assets/video/studio-onboard-poster.jpg"
 image_width: 1152
 image_height: 720
 ---
 
-Both are MIT-licensed, phase-based frameworks that turn an AI coding agent into a set of specialist
-roles with gates between them. They overlap more than either author would like. This is the honest
-version of the comparison, written by the author of one of them.
+Archflow and BMAD-METHOD are both MIT-licensed frameworks that turn an AI coding agent into a set of
+specialist roles with gates between them. They solve the same problem with opposite bets, and the bet
+decides which one fits your project.
 
-**The short answer:** if you are starting a new project today and want the most-travelled path, use
-BMAD. It is more mature, and has a community that will answer you at 2am.
-Archflow is worth your time for two situations: a repository that already exists, that nobody
-planned, and that you now have to keep shipping; and a new project that needs personas, a roadmap
-and an API contract in place before the first line of code.
+**The short answer:** choose Archflow when the plan has to last: a repository that already exists and
+has to keep shipping, or a new project that needs personas, a roadmap and an API contract in place
+before the first line of code. Choose BMAD when you want the lightest setup and the largest community
+around a from-scratch workflow.
 
-*BMAD details below were checked against the repository and the v6 documentation on 2026-09-10, at
-v6.12.0. It moves fast — verify before you quote me.*
+*Written by Archflow's author. BMAD's workflow details were checked against its repository and v6
+documentation on 2026-09-10, at v6.12.0; its version and star count on 2026-12-30. It moves fast, so
+check the version you install.*
 
 ---
 
@@ -29,23 +30,22 @@ v6.12.0. It moves fast — verify before you quote me.*
 
 | Your situation | Use |
 |---|---|
-| New project, and you want the most-travelled path | **BMAD** — more mature from-scratch ceremony, larger community |
-| New project that needs personas, a roadmap and an API contract before code | **Archflow** — Phase 1 to 2.5 produce all three |
-| You are on a tool neither supports natively | **BMAD** — its skills load anywhere; Archflow's generic package runs there too, but without sub-agents or hooks |
-| You want the most third-party tutorials and videos | **BMAD** |
 | An inherited repo you need to understand and plan around | **Archflow** |
 | A prototype that works but was never planned | **Archflow** |
+| New project that needs personas, a roadmap and an API contract before code | **Archflow** — Phase 1 to 2.5 produce all three |
 | You want one artifact both the frontend and backend agent are bound to | **Archflow** |
+| New project, and you want the most-travelled path | **BMAD** — a longer-established from-scratch workflow |
+| You want the most third-party tutorials and videos | **BMAD** |
+| You are on a tool neither supports natively | **BMAD** — its skills load anywhere; Archflow's generic package runs there too, but without sub-agents or hooks |
 
-If the BMAD rows describe you, stop reading and go install BMAD. I would rather you use the right
-tool than my tool.
+Most teams land clearly on one side. The rest of this page explains the difference behind each row.
 
 ---
 
 ## Does BMAD work on an existing codebase?
 
-Yes. This is the thing most comparison posts get wrong, including an earlier draft of my own — and
-most of the ones that get it right are describing a workflow BMAD has since retired.
+Yes. This is the thing most comparison posts get wrong, and most of the ones that get it right are
+describing a workflow BMAD has since retired.
 
 In v6, the brownfield path is deliberately light. `bmad-project-context` writes agent instructions
 into your repo's `AGENTS.md`, and you are told to skip it entirely if you already keep an `AGENTS.md`,
@@ -53,14 +53,15 @@ into your repo's `AGENTS.md`, and you are told to skip it entirely if you alread
 writes down what to reuse and what not to touch, and follows that. The guidance is explicit: *"You do
 not inventory conventions beforehand."*
 
-The v6.12.0 release note puts their philosophy better than I could: *"Build decides how much ceremony
+The v6.12.0 release note states the philosophy directly: *"Build decides how much ceremony
 a change needs after investigating it, not before."*
 
 **Note if you are following an older tutorial:** `bmad-document-project` is deprecated and the
 brownfield PRD and architecture templates are gone. A lot of third-party BMAD brownfield content still
 describes that flow. Check the version before you follow it.
 
-So "BMAD is greenfield-only" is false, and I am not going to build a comparison on it.
+So "BMAD is greenfield-only" is false. The real difference is when each tool investigates, and what
+it keeps afterwards.
 
 ---
 
@@ -82,16 +83,17 @@ Concretely, `/archflow:onboard` runs nine analysis passes in three dependency la
 - **Layer 3** — `dsl-generator` produces the styled component spec; `feature-planner` produces the
   roadmap, backlog and release files.
 
-Then it does the part I have not seen elsewhere: it **reconciles work you have already shipped into a
-shipped release**, so your history is populated rather than empty.
+Then it **reconciles work you have already shipped into a shipped release**, so your history is
+populated rather than empty.
 
 If you have tickets in Jira, Notion or Linear, it can import them in the same pass via MCP.
 
 Nothing is written until you approve it. Onboarding reads, analyzes, proposes, then waits.
 
-**The honest trade-off:** upfront extraction costs you a slower first run and files that have to stay
-true. That cost only pays for itself if somebody can actually see the state it produces — which is the
-next section.
+**The trade-off, on both sides:** upfront extraction costs a slower first run and files that have to
+stay true. Per-change investigation costs nothing up front, and leaves no roadmap, release or history
+for the next person to open. Durable state pays for itself when people can see it, which is the next
+section.
 
 ---
 
@@ -118,7 +120,7 @@ you hope the model remembered.
 
 ## Do I have to read YAML to see any of this?
 
-No, and this is the part I would push hardest if you are deciding.
+No.
 
 Durable plan state has an obvious failure mode: files nobody opens. So the same `.archflow/` folder
 has a local workspace over it. `/archflow:studio` prints a URL — `http://localhost:3456` — and the
@@ -132,9 +134,10 @@ stories in Ready, and the assistant explaining the release state in a side panel
 uncommitted on `main`.*
 
 The part that matters for a first look: **you do not have to onboard in the terminal first.** Point
-Studio at a repo with no `.archflow/` and it offers to onboard it from a button. The nine analysis
-passes run in the browser, and you watch the board fill in with what they found in your code. You
-approve the artifacts; nothing is written until you do.
+Studio at a repo with no `.archflow/` and it offers to onboard it from a button. On Claude Code the
+nine analysis passes run in the panel beside the board; on other coding agents Studio hands you the
+command to run in your own session. Either way you watch the board fill in with what they found in
+your code. You approve the artifacts; nothing is written until you do.
 
 ![Archflow Studio open on a project that has not been onboarded, showing an Onboard Now button and
 the chat panel beginning the onboarding checks]({{ site.baseurl }}/assets/video/studio-onboard-poster.jpg)
@@ -142,33 +145,16 @@ the chat panel beginning the onboarding checks]({{ site.baseurl }}/assets/video/
 *A repository with no `.archflow/` yet. One button, and the analysis passes start in the panel beside
 the board.*
 
-That is the actual day-one experience I want judged. Not "install a framework, read the docs, learn
-some commands" — open a repository you already have and watch a plan assemble itself out of it.
+That is the day-one experience. Not "install a framework, read the docs, learn some commands" — open
+a repository you already have and watch a plan assemble itself out of it.
 
-Studio is **beta**; features are still landing. It needs Claude Code, because it drives the `claude`
-binary; the rest of Archflow does not. It runs locally, and nothing leaves your machine — no server
-holds, caches or brokers your `.archflow/` folder. It is also what ships Studio itself, so it
-is not fragile, but it is not finished either.
+Studio is **beta**; features are still landing. It works with every supported coding agent: on Claude
+Code the agent runs inside Studio's panel, and on the others Studio prepares each command for you to
+paste into your own session. It runs on your machine, and no server holds, caches or brokers your
+`.archflow/` folder. Anonymous usage telemetry is on by default; `npx archflow telemetry off` turns
+it off. Archflow's own releases are planned and run from Studio.
 
 ---
-
-## Where BMAD wins, plainly
-
-- **Reach.** Its skills load into any skills-capable tool, with nothing to generate per host.
-  Archflow runs on Claude Code, OpenAI Codex, GitHub Copilot CLI, Cursor, Gemini CLI and OpenCode,
-  plus a generic `AGENTS.md` and Agent Skills package for anything else, but that generic tier runs
-  the roles serially with no sub-agents and no hooks. If your team is on a tool outside that list, BMAD is the lighter fit.
-- **Less to maintain.** No plan state to keep true. If your repo already has a good `AGENTS.md`, the
-  v6 brownfield path is close to zero setup, and that is a real advantage over nine analysis passes.
-- **Community.** Roughly 52,800 stars, an active Discord, community-built extensions and a large
-  body of third-party tutorials. Archflow has 26 stars and no Discord yet. When you get stuck at 2am,
-  that gap is the whole difference.
-- **Maturity.** At v6.12.0, with a documented upgrade path and visible consolidation — v6.11.0 cut
-  its core skills from fourteen to eight. Archflow is at v2.4.0 and six months old.
-- **From-scratch ceremony.** Its greenfield path is older, more travelled, and has far more public
-  write-ups than mine. Archflow's `product-strategist` researches the market and writes personas,
-  KPIs and positioning, and the phases after it produce a backlog, a design system and a contract
-  before code — but the only person who has written up that path is me.
 
 ## Where Archflow wins
 
@@ -186,6 +172,24 @@ is not fragile, but it is not finished either.
 - **You can look at it.** Studio (beta) turns the same files into a board and a pipeline, and can run
   onboarding itself, so the plan is visible on day one rather than after you learn the commands.
 
+## Where BMAD wins
+
+- **Reach.** Its skills load into any skills-capable tool, with nothing to generate per host.
+  Archflow runs on Claude Code, OpenAI Codex, GitHub Copilot CLI, Cursor, Gemini CLI and OpenCode,
+  plus a generic `AGENTS.md` and Agent Skills package for anything else, but that generic tier runs
+  the roles serially with no sub-agents and no hooks. If your team is on a tool outside that list, BMAD is the lighter fit.
+- **Less to maintain.** No plan state to keep true. If your repo already has a good `AGENTS.md`, the
+  v6 brownfield path is close to zero setup.
+- **Community.** Roughly 57,500 stars, an active Discord, community-built extensions and a large
+  body of third-party tutorials. Archflow's community is much smaller, and support runs through
+  GitHub issues and discussions.
+- **Track record.** Now at v7, with a documented upgrade path and visible consolidation: v6.11.0 cut
+  its core skills from fourteen to eight. Archflow is at v2.6.0 and first shipped in March 2026.
+- **Public write-ups of the from-scratch path.** BMAD's greenfield workflow is older and far more
+  widely documented by other people. Archflow covers the same ground (`product-strategist` researches
+  the market and writes personas, KPIs and positioning, and the phases after it produce a backlog, a
+  design system and a contract before code), with fewer third-party accounts of it so far.
+
 ---
 
 ## Side by side
@@ -195,10 +199,10 @@ is not fragile, but it is not finished either.
 | Licence | MIT | MIT |
 | Runtimes | Claude Code, OpenAI Codex, GitHub Copilot CLI, Cursor, Gemini CLI and OpenCode, plus an `AGENTS.md` + Agent Skills package | Claude Code, Codex, other skills-capable tools |
 | Existing codebase | Nine-pass onboarding, once, upfront; reconstructs roadmap, releases and history | `bmad-project-context` writes `AGENTS.md`; `bmad-build` investigates per change |
-| Specialists | 17 agents across 6 phases | Eight consolidated core skills as of v6.11.0 |
+| Specialists | 17 specialized agents across five core phases, plus on-demand enhancement | Eight consolidated core skills as of v6.11.0 |
 | API contract | Single binding file; two agents and QA enforced against it | Per-change investigation of the existing code |
 | Unit of delivery | A release, with per-story acceptance evidence | A story cycle |
-| Maturity | v2.4.0, six months, 26 stars | v6.12.0, ~52.8k stars, established community |
+| Track record | v2.6.0, first shipped March 2026 | v7.3.0, ~57.5k stars, established community |
 | Writes during setup | Proposes, then waits for approval | Installs to `_bmad/` and `_bmad-output/`; `bmad-project-context` writes `AGENTS.md` |
 
 ---
@@ -209,7 +213,7 @@ One command, from your project root. It detects the coding agents on your machin
 up for each of them:
 
 ```
-npx archflow install
+npx archflow@latest install
 ```
 
 On Claude Code you can also install it as a plugin:
@@ -218,12 +222,14 @@ On Claude Code you can also install it as a plugin:
 claude plugin marketplace add AZidan/archflow
 ```
 
-Then pick a path. **If you want to see it, open Studio and let it drive** (Claude Code only; Studio
-drives the `claude` binary):
+Then pick a path. **If you want to see it, open Studio** from inside your coding agent:
 
 ```
 /archflow:studio
 ```
+
+That is the Claude Code spelling. The README lists
+[the command for each coding agent](https://github.com/AZidan/archflow#quick-start).
 
 Point it at a repository that already has code and take the onboarding button. You watch the passes
 run and the board fill in.
@@ -235,11 +241,11 @@ run and the board fill in.
 ```
 
 Either way it reads, analyzes and proposes. Nothing is written until you approve it, so the honest
-test is to point it at your messiest repo and read the gap report. No signup, no account, nothing
-leaves your machine.
+test is to point it at your messiest repo and read the gap report. No signup and no account. The
+[onboarding guide]({{ site.baseurl }}/guides/existing-codebase/) walks through each step.
 
 If it tells you something about your own codebase you did not know, that is the pitch. If it does
-not, you have lost ten minutes and you should go use BMAD.
+not, you have lost ten minutes.
 
 ---
 
