@@ -130,6 +130,13 @@ GitHub release from the changelog section.
 `plugin/hooks/studio-session-context.mjs` come from the
 [archflow-studio](https://github.com/AZidan/archflow-studio) repo via its `npm run sync:plugin`.
 Edits made here are overwritten on the next sync.
+Run `npm run sync:plugin -- --check` there to detect drift. The Studio bundle adds roughly 5.6 MB
+to the plugin for everyone, including people who never open Studio, which is a deliberate tradeoff
+for one namespace and one install.
+
+The host adapters under `adapters/` are generated too, from `plugin/`. After changing `plugin/`,
+regenerate them with `node scripts/build-adapters.mjs` (`npm run build:adapters`). CI fails on
+drift; `npm run check:adapters` runs the same check locally. Do not edit an adapter by hand.
 
 `.gitattributes` marks `plugin/dist/**` and `plugin/server/*.mjs` as
 `linguist-generated -diff`, so GitHub keeps them out of the repo's language statistics and collapses
