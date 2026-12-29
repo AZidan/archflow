@@ -1,7 +1,7 @@
 {
   "name": "archflow",
   "version": "2.6.0",
-  "description": "Archflow, the phase-based AI development framework: `npx archflow install` sets it up in a project for Claude Code, OpenAI Codex, GitHub Copilot CLI, Cursor, Gemini CLI, OpenCode, or any AGENTS.md + Agent Skills host.",
+  "description": "Spec-driven development for AI coding agents. Turn an existing repo into a roadmap, coordinate specialized agents and manage releases on a local board.",
   "bin": {
     "archflow": "scripts/archflow.mjs"
   },
@@ -34,12 +34,20 @@
     "archflow",
     "archflowai",
     "agents",
+    "ai-agents",
+    "coding-agents",
+    "spec-driven-development",
+    "agent-orchestration",
     "claude-code",
     "codex",
+    "openai-codex",
     "copilot",
+    "github-copilot",
     "cursor",
     "gemini",
+    "gemini-cli",
     "opencode",
-    "agent-skills"
+    "agent-skills",
+    "agents-md"
   ]
 }
