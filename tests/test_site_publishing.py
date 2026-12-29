@@ -18,8 +18,10 @@ REPO = Path(__file__).resolve().parents[1]
 DOCS = REPO / "docs"
 
 # The complete published surface. Adding to it is a deliberate act.
-# compare/ holds the BMAD and gstack comparison pages, linked from the homepage.
-PUBLISHED_MD = {"guides", "compare"}
+# compare/ holds the comparison pages, linked from the homepage.
+# reference/ holds the reference pages extracted from the README (installation,
+# workflow, onboarding, commands, project structure, privacy and security).
+PUBLISHED_MD = {"guides", "compare", "reference"}
 
 
 def excludes():

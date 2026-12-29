@@ -132,7 +132,7 @@ files to review and more files to keep true. If your repo is well understood, th
 From your project root:
 
 ```
-npx archflow install
+npx archflow@latest install
 ```
 
 Then, in your coding agent:

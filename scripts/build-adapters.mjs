@@ -674,7 +674,7 @@ const HOSTS = {
           {
             name: "archflow",
             version: manifest.version,
-            description: "Phase-based AI development framework: 17 specialized agents, structured phases, file-based handoffs.",
+            description: "Spec-driven development for AI coding agents: 17 specialized agents, structured phases, file-based handoffs.",
             contextFileName: "GEMINI.md",
           },
           null,
@@ -956,7 +956,7 @@ const HOSTS = {
       // Plugin manifest (Cursor Plugin format) pointing at the .cursor/ tree
       write(join(out, ".cursor-plugin", "plugin.json"), JSON.stringify({
         name: "archflow", displayName: "Archflow", version: manifest.version,
-        description: "Phase-based AI development framework: 17 specialized agents, structured phases, file-based handoffs.",
+        description: "Spec-driven development for AI coding agents: 17 specialized agents, structured phases, file-based handoffs.",
         author: { name: "AZidan" }, license: "MIT", repository: "https://github.com/AZidan/archflow", category: "productivity",
         keywords: ["workflow", "agents", "phases", "architecture"],
         rules: ".cursor/rules", skills: ".cursor/skills", agents: ".cursor/agents", commands: ".cursor/commands", hooks: ".cursor/hooks.json",

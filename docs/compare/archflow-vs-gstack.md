@@ -242,7 +242,7 @@ One command, from your project root. It detects the coding agents on your machin
 up for each of them:
 
 ```
-npx archflow install
+npx archflow@latest install
 ```
 
 On Claude Code you can also install it as a plugin:

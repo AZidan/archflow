@@ -203,7 +203,7 @@ nothing leaves your machine.
 |---|---|---|
 | Licence | MIT | MIT |
 | Runtimes | Claude Code, OpenAI Codex, GitHub Copilot CLI, Cursor, Gemini CLI and OpenCode, plus an `AGENTS.md` package | Claude Code, OpenCode, Antigravity CLI, Kimi CLI, Kilo, Codex, Copilot, Cursor, Windsurf and more |
-| Install | `npx archflow install` | `npx @opengsd/gsd-core@latest` |
+| Install | `npx archflow@latest install` | `npx @opengsd/gsd-core@latest` |
 | Existing codebase | `/archflow:onboard`: nine passes, reconstructs contract, design system, roadmap and release history | `/gsd-onboard`: four parallel mappers write seven codebase documents, then project init |
 | Where the plan lives | `.archflow/` in the repo | `.planning/` in the project |
 | Unit of delivery | A release, with stories and acceptance evidence | A roadmap phase: discuss, plan, execute, verify, ship |
@@ -220,7 +220,7 @@ One command, from your project root. It detects the coding agents on your machin
 up for each of them:
 
 ```
-npx archflow install
+npx archflow@latest install
 ```
 
 On Claude Code you can also install it as a plugin:
