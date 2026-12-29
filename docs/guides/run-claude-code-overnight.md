@@ -197,7 +197,7 @@ top of the work itself is small and fixed.
 ## Try it
 
 ```
-npx archflow install
+npx archflow@latest install
 ```
 
 Then, in an Archflow project with a release in progress:

@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Archflow Studio: run Claude Code and other coding agents from a board</title>
-  <meta name="description" content="Point it at the codebase you already have. Studio reads it, turns it into a roadmap, releases and stories, and puts 17 specialized agents to work on them. Plans, contracts and decisions live as files in your repo, so nothing resets when the session does. The Archflow framework is free and MIT. For Claude Code, OpenAI Codex, GitHub Copilot CLI, Cursor, Gemini CLI and OpenCode.">
-  <meta property="og:title" content="Archflow Studio: run Claude Code and other coding agents from a board">
+  <title>Archflow – Spec-Driven Development for Claude Code, Codex &amp; AI Coding Agents</title>
+  <meta name="description" content="Turn an existing repository into a roadmap, stories and API contracts. Manage AI coding agents from a local board with Archflow Studio.">
+  <meta property="og:title" content="Archflow – Spec-Driven Development for Claude Code, Codex &amp; AI Coding Agents">
   <meta property="og:description" content="A repo becomes a roadmap, releases and stories; 17 specialized agents work through them, handing off as files in your repo. Runs on Claude Code, OpenAI Codex, GitHub Copilot CLI, Cursor, Gemini CLI (enterprise/API) and OpenCode.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://archflowai.dev">
@@ -19,7 +19,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://archflowai.dev/assets/video/studio-poster.jpg">
   <meta name="twitter:image:alt" content="Archflow Studio: a release board with stories moving through ready, in progress and done">
-  <meta name="twitter:title" content="Archflow Studio: run Claude Code and other coding agents from a board">
+  <meta name="twitter:title" content="Archflow – Spec-Driven Development for Claude Code, Codex &amp; AI Coding Agents">
   <meta name="twitter:description" content="A repo becomes a roadmap, releases and stories; 17 specialized agents work through them, handing off as files in your repo. Runs on Claude Code, OpenAI Codex, GitHub Copilot CLI, Cursor, Gemini CLI (enterprise/API) and OpenCode.">
   <!-- Canonical: azidan.github.io/archflow/ redirects here (GitHub serves that as a
        302, checked 2026-12-11, and the repo cannot change it), and Google still has
@@ -96,7 +96,7 @@
         "url": "https://archflowai.dev/",
         "applicationCategory": "DeveloperApplication",
         "operatingSystem": "macOS, Linux, Windows",
-        "description": "Phase-based AI development framework. 17 specialized agents across five gated phases and an API contract gate, handing off through files in your repo. Runs on Claude Code, OpenAI Codex, GitHub Copilot CLI, Cursor, Gemini CLI (enterprise/API) and OpenCode. Reads the codebase you already have.",
+        "description": "Open-source, spec-driven development framework for AI coding agents. 17 specialized agents across five gated phases and an API contract gate, handing off through files in your repo. Runs on Claude Code, OpenAI Codex, GitHub Copilot CLI, Cursor, Gemini CLI (enterprise/API) and OpenCode. Reads the codebase you already have.",
         "softwareVersion": "2.6.0",
         "license": "https://opensource.org/licenses/MIT",
         "isAccessibleForFree": true,
@@ -405,7 +405,7 @@
           Your coding agent, run from a board.
         </h1>
         <p class="text-text-secondary text-lg md:text-xl leading-relaxed max-w-2xl mx-auto mb-10">
-          Archflow Studio turns a repo into a roadmap, releases and stories, and puts 17 specialized agents to work on them. Plans, contracts and decisions live as files in your repo, so nothing resets when the session does.
+          Archflow is an open-source framework for spec-driven development. Studio turns your existing repo into a local board of releases and stories. Your plans and decisions stay in Git across sessions.
         </p>
         <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
           <button onclick="copyInstallCommands(this)" class="px-8 py-3.5 rounded-xl bg-accent-cta text-accent-ink font-600 font-heading font-600 text-base btn-glow hover:bg-accent-cta-hover inline-flex items-center gap-2">
@@ -423,11 +423,11 @@
         <div class="mt-8 max-w-xl mx-auto text-left">
           <div class="code-block rounded-xl overflow-hidden">
             <div class="p-4 font-mono text-xs sm:text-sm leading-relaxed">
-              <div class="overflow-x-auto whitespace-nowrap"><span class="text-text-muted select-none">$ </span><span class="text-text-primary">npx archflow install</span></div>
+              <div class="overflow-x-auto whitespace-nowrap"><span class="text-text-muted select-none">$ </span><span class="text-text-primary">npx archflow@latest install</span></div>
             </div>
           </div>
           <p class="text-text-muted text-xs mt-2.5 leading-relaxed">
-            Then <span class="font-mono text-accent-light">/archflow:studio</span> in your project. Runs the agent in-panel on Claude Code, and on OpenAI Codex, GitHub Copilot CLI, Cursor, Gemini CLI (enterprise/API), OpenCode and any AGENTS.md + Agent Skills agent composes each prompt for you to paste into your own terminal session. Everything lands in your repo, so it travels with the project instead of your machine.
+            Then open Studio from your coding agent: <span class="font-mono text-accent-light">/archflow:studio</span> on Claude Code and Gemini CLI, <span class="font-mono text-accent-light">$archflow-studio</span> on Codex, <span class="font-mono text-accent-light">/archflow-studio</span> on Cursor, Copilot CLI and OpenCode. Runs the agent in-panel on Claude Code, and on OpenAI Codex, GitHub Copilot CLI, Cursor, Gemini CLI (enterprise/API), OpenCode and any AGENTS.md + Agent Skills agent composes each prompt for you to paste into your own terminal session. Everything lands in your repo, so it travels with the project instead of your machine.
           </p>
         </div>
       </div>
@@ -984,7 +984,7 @@
         <span class="font-mono text-xs">doctor</span>,
         <span class="font-mono text-xs">setup-mcp</span>,
         <span class="font-mono text-xs">migrate</span>.
-        <a href="https://github.com/AZidan/archflow#commands" target="_blank" rel="noopener" class="text-accent-light hover:underline">Full reference</a>
+        <a href="reference/commands/" class="text-accent-light hover:underline">Full reference</a>
       </p>
     </div>
   </section>
@@ -1157,7 +1157,7 @@
           </div>
           <div class="p-6 font-mono text-sm leading-loose">
             <div>
-              <span class="text-text-muted select-none">$ </span><span class="text-text-primary">npx archflow install</span>
+              <span class="text-text-muted select-none">$ </span><span class="text-text-primary">npx archflow@latest install</span>
             </div>
           </div>
         </div>
@@ -1165,9 +1165,28 @@
 
       <p class="fade-in text-text-secondary text-sm text-center mb-4 max-w-xl mx-auto leading-relaxed">
         Detects the coding agents on your machine and sets Archflow up for each: Claude Code, OpenAI Codex, GitHub Copilot CLI, Cursor, Gemini CLI (enterprise/API), OpenCode. Everything it writes lands in your repo, so it travels with the project instead of your machine.
-        Then open your coding agent in the project and run <a href="#studio" class="font-mono text-xs text-accent-light hover:underline">/archflow:studio</a>, or
-        <span class="font-mono text-xs text-accent-light">/archflow:onboard</span> to stay in the terminal.
+        Then open your coding agent in the project and enter the command for your tool inside its session.
       </p>
+      <!-- Host command table: the command is spelled differently on each host, so one
+           universal slash command would be wrong for most visitors. Verified against adapters/. -->
+      <div class="fade-in max-w-2xl mx-auto mb-10 rounded-xl border border-dark-700/60 bg-dark-800/40 px-6 py-4">
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm">
+            <thead>
+              <tr><th scope="col" class="pb-2 pr-4 text-left font-heading font-600 text-text-primary">Coding agent</th><th scope="col" class="pb-2 pr-4 text-left font-heading font-600 text-text-primary"><a href="#studio" class="hover:underline">Open Studio</a></th><th scope="col" class="pb-2 text-left font-heading font-600 text-text-primary">Stay in the terminal</th></tr>
+            </thead>
+            <tbody>
+              <tr class="border-t border-dark-700/60"><th scope="row" class="py-2 pr-4 text-left font-400 text-text-secondary">Claude Code</th><td class="py-2 pr-4 font-mono text-xs text-accent-light whitespace-nowrap">/archflow:studio</td><td class="py-2 font-mono text-xs text-accent-light whitespace-nowrap">/archflow:onboard</td></tr>
+              <tr class="border-t border-dark-700/60"><th scope="row" class="py-2 pr-4 text-left font-400 text-text-secondary">OpenAI Codex</th><td class="py-2 pr-4 font-mono text-xs text-accent-light whitespace-nowrap">$archflow-studio</td><td class="py-2 font-mono text-xs text-accent-light whitespace-nowrap">$archflow-onboard</td></tr>
+              <tr class="border-t border-dark-700/60"><th scope="row" class="py-2 pr-4 text-left font-400 text-text-secondary">GitHub Copilot CLI</th><td class="py-2 pr-4 font-mono text-xs text-accent-light whitespace-nowrap">/archflow-studio</td><td class="py-2 font-mono text-xs text-accent-light whitespace-nowrap">/archflow-onboard</td></tr>
+              <tr class="border-t border-dark-700/60"><th scope="row" class="py-2 pr-4 text-left font-400 text-text-secondary">Cursor</th><td class="py-2 pr-4 font-mono text-xs text-accent-light whitespace-nowrap">/archflow-studio</td><td class="py-2 font-mono text-xs text-accent-light whitespace-nowrap">/archflow-onboard</td></tr>
+              <tr class="border-t border-dark-700/60"><th scope="row" class="py-2 pr-4 text-left font-400 text-text-secondary">Gemini CLI (enterprise/API)</th><td class="py-2 pr-4 font-mono text-xs text-accent-light whitespace-nowrap">/archflow:studio</td><td class="py-2 font-mono text-xs text-accent-light whitespace-nowrap">/archflow:onboard</td></tr>
+              <tr class="border-t border-dark-700/60"><th scope="row" class="py-2 pr-4 text-left font-400 text-text-secondary">OpenCode</th><td class="py-2 pr-4 font-mono text-xs text-accent-light whitespace-nowrap">/archflow-studio</td><td class="py-2 font-mono text-xs text-accent-light whitespace-nowrap">/archflow-onboard</td></tr>
+              <tr class="border-t border-dark-700/60"><th scope="row" class="py-2 pr-4 text-left font-400 text-text-secondary">AGENTS.md + Agent Skills</th><td class="py-2 pr-4 font-mono text-xs text-accent-light whitespace-nowrap">$archflow-studio</td><td class="py-2 font-mono text-xs text-accent-light whitespace-nowrap">$archflow-onboard</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
       <!-- Claude Code alternative: the marketplace route. Posts carry this command and it
            converts, so it stays on the page as the secondary path. -->
       <div class="fade-in max-w-2xl mx-auto mb-10 rounded-xl border border-dark-700/60 bg-dark-800/40 px-6 py-5">
@@ -1179,7 +1198,7 @@
           </div>
         </div>
         <p class="text-text-muted text-xs leading-relaxed">
-          Same result: <code class="font-mono">npx archflow install</code> runs these for you on Claude Code.
+          Same result: <code class="font-mono">npx archflow@latest install</code> runs these for you on Claude Code.
         </p>
       </div>
       <!-- Trust signals -->
@@ -1425,7 +1444,7 @@
       // Two buttons share this (hero + install section) with different labels,
       // so restore whatever this button had rather than a hardcoded one.
       const original = btn.dataset.original || (btn.dataset.original = btn.innerHTML);
-      const commands = 'npx archflow install';
+      const commands = 'npx archflow@latest install';
 
       navigator.clipboard.writeText(commands).then(() => {
         btn.classList.add('copied');
