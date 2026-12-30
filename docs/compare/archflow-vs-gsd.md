@@ -3,26 +3,27 @@ layout: guide
 title: "Archflow vs GSD (Get Shit Done)"
 heading: "Archflow vs GSD: which one when the work has to outlive the session?"
 eyebrow: "Comparison"
-description: "An honest comparison of two MIT spec-driven frameworks for Claude Code and other coding agents. GSD wins reach, community and lean context engineering. Archflow wins when the plan has to bind more than one agent and survive a night without you."
+description: "Archflow and GSD compared for teams choosing a spec-driven workflow. Archflow binds a frontend and a backend agent to one API contract, ships in releases and runs unattended overnight. GSD keeps the session lean with one simple loop. Here is how to pick."
 permalink: /compare/archflow-vs-gsd/
-last_checked: "2026-12-11"
+last_checked: "2026-12-30"
 image: "/assets/video/studio-release-poster.jpg"
 image_width: 1152
 image_height: 720
 ---
 
-GSD ("Get Shit Done") is the spec-driven workflow most Claude Code users meet first, and it earned
-that. Archflow does a lot of the same things. This is the honest version of the comparison, written
-by the author of one of them.
+Archflow and GSD ("Get Shit Done") are both MIT-licensed, spec-driven frameworks for Claude Code and
+other coding agents. Both read an existing codebase up front and both keep the plan in your project.
+They differ in what the plan is made of, and that decides which one fits.
 
-**The short answer:** if you are one person who wants the agent to stop losing the thread halfway
-through a feature, use GSD. It is lighter, it runs on more tools, and far more people can help you
-with it. Archflow is worth your time when the plan has to bind more than one agent (a frontend and a
-backend that must agree), when a team has to see the same state, or when you want a night of
-unattended work that stops and waits for you instead of deciding for you.
+**The short answer:** choose Archflow when the plan has to bind more than one agent (a frontend and
+a backend that must agree on every field), when a team has to see the same state on a board, or when
+you want a night of unattended work that parks open questions and keeps going. Choose GSD when you
+are one builder whose main problem is the agent losing the thread on long features, and you want one
+simple loop with a large community behind it.
 
-*GSD details below come from the GSD Core repository, its README and its published command
-descriptions, read in late November and December 2026. GSD moves quickly. Verify before you quote me.*
+*Written by Archflow's author. GSD's workflow details come from the GSD Core repository, its README
+and its published command descriptions, read in late November and December 2026; its version and
+star count on 2026-12-30. GSD moves quickly, so check the version you install.*
 
 ---
 
@@ -33,8 +34,8 @@ Worth settling first, because search results mix them up.
 The original repository, `gsd-build/get-shit-done` by TÂCHES, passed 60,000 stars and was
 **archived on 26 June 2026**. Its own notice says the project "now continues as **GSD Core**" at
 [`open-gsd/gsd-core`](https://github.com/open-gsd/gsd-core), which is where current releases,
-issues and contributions go. GSD Core had about 11,800 stars when I checked, installs with
-`npx @opengsd/gsd-core@latest`, and was on its 1.7 line. There was also a `gsd-2`, an autonomous
+issues and contributions go. GSD Core had about 12,700 stars on 2026-12-30, installs with
+`npx @opengsd/gsd-core@latest`, and was at v1.26.0. There was also a `gsd-2`, an autonomous
 long-running variant, which is archived too.
 
 This page compares Archflow with GSD Core, and calls it GSD.
@@ -45,15 +46,15 @@ This page compares Archflow with GSD Core, and calls it GSD.
 
 | Your situation | Use |
 |---|---|
-| One builder, and the problem is context rot on long features | **GSD** — that is the problem it was built around |
-| You live in a tool other than the big six | **GSD** — it lists Claude Code, OpenCode, Antigravity CLI, Kimi CLI, Kilo, Codex, Copilot, Cursor, Windsurf "and more" |
-| You want the most tutorials, threads and people who have hit your bug | **GSD** |
 | A frontend and a backend agent that must agree on every field | **Archflow** — one binding API contract both are held to |
 | A product that needs personas, a design system and an API contract before code | **Archflow** |
 | A team that needs to see the same plan on a board, not in a terminal | **Archflow** — Studio (beta) |
 | An overnight run that parks open questions and keeps going | **Archflow** — see [running Claude Code overnight]({{ site.baseurl }}/guides/run-claude-code-overnight/) |
+| One builder, and the problem is context rot on long features | **GSD** — that is the problem it was built around |
+| You live in a tool Archflow has no adapter for | **GSD** — it lists Claude Code, OpenCode, Antigravity CLI, Kimi CLI, Kilo, Codex, Copilot, Cursor, Windsurf "and more" |
+| You want the most tutorials, threads and people who have hit your bug | **GSD** |
 
-If the GSD rows describe you, go install GSD. I would rather you use the right tool than my tool.
+Most teams land clearly on one side. The rest of this page explains the difference behind each row.
 
 ---
 
@@ -97,11 +98,10 @@ phases are *held to*:
 
 Nothing is written until you approve it.
 
-**The honest trade-off:** GSD's approach is lighter. Its whole design is about keeping the main
-session lean: heavy work goes to fresh-context subagents, and its README says each executor "starts
-with a clean 200k-token context". Archflow carries more structure, which means more files to keep
-true and a slower first run. That cost only pays off if you need the contract, the release model or
-the board.
+**The trade-off, on both sides:** Archflow carries more structure, which means a slower first run
+and more files to keep true. GSD's design keeps the main session lean: heavy work goes to
+fresh-context subagents, and its README says each executor "starts with a clean 200k-token context".
+What it does not give you is a contract, a release or a board for the agents and the team to share.
 
 ---
 
@@ -157,28 +157,13 @@ also run onboarding from a button on a repository that has never seen Archflow.
 ![Archflow Studio showing a release board with Ready, In Progress and Review columns, three groomed
 stories in Ready, and the assistant explaining the release state in a side panel]({{ site.baseurl }}/assets/video/studio-poster.jpg)
 
-Studio is **beta**, it needs Claude Code because it drives the `claude` binary, and it runs locally;
-nothing leaves your machine.
+Studio is **beta**; features are still landing. It works with every supported coding agent: on Claude
+Code the agent runs inside Studio's panel, and on the others Studio prepares each command for you to
+paste into your own session. It runs on your machine, and no server holds, caches or brokers your
+`.archflow/` folder. Anonymous usage telemetry is on by default; `npx archflow telemetry off` turns
+it off.
 
 ---
-
-## Where GSD wins, plainly
-
-- **Community.** The original repository passed 60,000 stars before it moved, and GSD Core is past
-  11,000 on its own. Archflow has 29. When you get stuck at 2am, that gap is the whole difference.
-- **Reach.** Claude Code, OpenCode, Antigravity CLI, Kimi CLI, Kilo, Codex, Copilot, Cursor,
-  Windsurf and more, through one installer. Archflow runs on Claude Code, OpenAI Codex, GitHub
-  Copilot CLI, Cursor, Gemini CLI and OpenCode, plus a generic `AGENTS.md` package that runs the
-  roles serially with no sub-agents.
-- **Lean context.** Fresh subagent contexts are the core of GSD's design, not an add-on. If your
-  main complaint is that quality drops as the session fills, GSD is aimed squarely at it.
-- **Less to learn.** One loop, discuss, plan, execute, verify, ship, and a small set of files.
-  Archflow has phases, releases, gates, modes and a contract to understand.
-- **Cross-model plan review.** `/gsd-autonomous --converge` runs each phase's planning through a
-  review-convergence step. Archflow's review is a code reviewer, a performance pass and an
-  acceptance gate.
-- **Third-party writing.** There are many guides, videos and comparisons for GSD. There are very
-  few for Archflow, so you would be relying on its own docs.
 
 ## Where Archflow wins
 
@@ -195,6 +180,25 @@ nothing leaves your machine.
 - **A plan before code for new products.** Phase 1 researches the market and writes personas, KPIs
   and positioning that every later phase reads.
 
+## Where GSD wins
+
+- **Community.** The original repository passed 60,000 stars before it moved, and GSD Core is past
+  12,000 on its own. Archflow's community is much smaller, and support runs through GitHub issues
+  and discussions.
+- **Reach.** Claude Code, OpenCode, Antigravity CLI, Kimi CLI, Kilo, Codex, Copilot, Cursor,
+  Windsurf and more, through one installer. Archflow runs on Claude Code, OpenAI Codex, GitHub
+  Copilot CLI, Cursor, Gemini CLI and OpenCode, plus a generic `AGENTS.md` package that runs the
+  roles serially with no sub-agents.
+- **Lean context.** Fresh subagent contexts are the core of GSD's design, not an add-on. If your
+  main complaint is that quality drops as the session fills, GSD is aimed squarely at it.
+- **Less to learn.** One loop, discuss, plan, execute, verify, ship, and a small set of files.
+  Archflow has phases, releases, gates, modes and a contract to understand.
+- **Cross-model plan review.** `/gsd-autonomous --converge` runs each phase's planning through a
+  review-convergence step. Archflow's review is a code reviewer, a performance pass and an
+  acceptance gate.
+- **Third-party writing.** There are many guides, videos and comparisons for GSD. Archflow has its
+  own docs and guides, with fewer third-party accounts so far.
+
 ---
 
 ## Side by side
@@ -210,7 +214,7 @@ nothing leaves your machine.
 | API contract | Single binding file; two agents and QA held to it | None found in its docs; executors work from the phase plan |
 | Unattended mode | `/archflow:autopilot`: interview first, park and continue, never merges to `main` | `/gsd-autonomous`: runs remaining phases, pauses for decisions and blockers |
 | Visual workspace | Studio (beta), local | Not in the README |
-| Maturity | v2.6.0, 29 stars | 1.7 line; original repo 60,000+ stars before archiving |
+| Track record | v2.6.0, first shipped March 2026 | v1.26.0; ~12.7k stars, and 60,000+ on the original repo before archiving |
 
 ---
 
@@ -240,6 +244,9 @@ or open Studio and press the onboarding button:
 ```
 /archflow:studio
 ```
+
+Those are the Claude Code spellings. The README lists
+[the command for each coding agent](https://github.com/AZidan/archflow#quick-start).
 
 It reads, analyzes and proposes. Nothing is written until you approve it. If you already use GSD,
 the fair test is the same repository and the same feature with each, and the question of which plan
