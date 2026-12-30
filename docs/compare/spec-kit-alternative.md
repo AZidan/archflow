@@ -3,22 +3,25 @@ layout: guide
 title: "A Spec Kit alternative for existing codebases"
 heading: "Looking for a Spec Kit alternative for a codebase you already have?"
 eyebrow: "Comparison"
-description: "Spec Kit supports existing projects, but on purpose it does not reconstruct what your code already does. When that is the thing you need, here are the options, including Archflow, and when to stay with Spec Kit."
+description: "Spec Kit specifies the change you are about to make. Archflow first reconstructs the system you already have: API contract, design system, roadmap and release history. Here is what each does with an existing codebase, and how to pick."
 permalink: /compare/spec-kit-alternative/
-last_checked: "2026-12-11"
+last_checked: "2026-12-30"
 image: "/assets/video/studio-onboard-poster.jpg"
 image_width: 1152
 image_height: 720
 ---
 
-Spec Kit is GitHub's spec-driven development toolkit, MIT-licensed, with around 155,000 stars. If you
-searched for an alternative because you have an existing codebase, the first honest thing to say is
-that you may not need one. Spec Kit has an official guide for exactly that case. What it will not do,
-deliberately, is reconstruct the system you already have. Whether that matters depends on your repo.
+Spec Kit is GitHub's spec-driven development toolkit, MIT-licensed, with around 157,000 stars. It
+supports existing projects and has an official guide for them. What it does not do, deliberately, is
+reconstruct the system you already have. Archflow is built around that step.
 
-*Spec Kit details below come from its README and its "existing projects" guide, read in November and
-December 2026. It changes often. Verify before you quote me. I wrote Archflow, so weigh my side of
-this accordingly.*
+**The short answer:** choose Archflow when nobody can describe the codebase from memory, or when you
+want a binding API contract, a roadmap and a release history rebuilt from the code before you change
+it. Stay with Spec Kit when you know the codebase and the work is a series of bounded changes.
+
+*Written by Archflow's author. Spec Kit's details come from its README and its "existing projects"
+guide, read in November and December 2026; its version and star count on 2026-12-30. It changes
+often, so check the version you install.*
 
 ---
 
@@ -47,7 +50,7 @@ implementation context, read when a change needs it.
 
 ---
 
-## When that is exactly right
+## When Spec Kit's approach fits
 
 - **You know the codebase.** You or your team can state its principles, so a good constitution takes
   an afternoon, not an investigation.
@@ -56,11 +59,12 @@ implementation context, read when a change needs it.
 - **You want GitHub's toolkit.** It has the community, the integrations and the documentation, plus
   extensions for bug fixing and idea assessment.
 
-If that is you, stay with Spec Kit. An alternative would add structure you do not need.
+If that is you, Spec Kit's per-change specs are enough, and a reconstructed model of the whole
+system buys you little.
 
 ---
 
-## When you need something else
+## When you need the system reconstructed first
 
 Spec Kit's approach gets harder when nobody can write the constitution from memory: an inherited
 repo, a prototype that became the product, a codebase where the docs stopped matching the code a
@@ -106,24 +110,29 @@ From there the API contract it extracted is binding: the frontend and backend ag
 against it, and QA verifies against it. The [onboarding guide]({{ site.baseurl }}/guides/existing-codebase/)
 walks through a run.
 
-**The honest trade-off:** that is more up front than Spec Kit asks of you. A slower first run, more
-files to review and more files to keep true. If your repo is well understood, that cost buys little.
+**The trade-off, on both sides:** Archflow asks for more up front: a slower first run, more files to
+review and more files to keep true. Spec Kit asks for almost nothing up front, and leaves the
+constitution, and any model of what the system already does, for you to write. Which cost is smaller
+depends on how well the repo is understood.
+
+You do not have to read YAML to use the result. `/archflow:studio` opens a local board over the same
+files, and can run onboarding from a button. Studio is beta and works with every supported coding
+agent.
 
 ---
 
 ## Side by side
 
-| | Spec Kit | Archflow |
+| | Archflow | Spec Kit |
 |---|---|---|
 | Licence | MIT | MIT |
-| Backed by | GitHub | One maintainer |
-| Community | ~155,000 stars | 29 stars |
-| Existing code, first step | `specify init --here`, then a constitution you write from evidence | `/archflow:onboard`: nine passes that reconstruct the system |
-| Specs for existing behaviour | Not inferred, by design; a community extension can reverse-engineer them | Reconstructed into a contract, design system, roadmap and release history |
-| Unit of work | One feature: spec, plan, tasks, implement | A release of stories with acceptance criteria |
-| API contract | Per-feature plan | One binding contract for the whole system |
-| Unattended runs | Not covered in its README | `/archflow:autopilot`, see [running Claude Code overnight]({{ site.baseurl }}/guides/run-claude-code-overnight/) |
-| Visual workspace | None in the README | Studio (beta), local |
+| Existing code, first step | `/archflow:onboard`: nine passes that reconstruct the system | `specify init --here`, then a constitution you write from evidence |
+| Specs for existing behaviour | Reconstructed into a contract, design system, roadmap and release history | Not inferred, by design; a community extension can reverse-engineer them |
+| Unit of work | A release of stories with acceptance criteria | One feature: spec, plan, tasks, implement |
+| API contract | One binding contract for the whole system | Per-feature plan |
+| Unattended runs | `/archflow:autopilot`, see [running Claude Code overnight]({{ site.baseurl }}/guides/run-claude-code-overnight/) | Not covered in its README |
+| Visual workspace | Studio (beta), local | None in the README |
+| Track record | v2.6.0, first shipped March 2026 | v1.5.1, maintained by GitHub, ~157k stars |
 
 ---
 
@@ -140,6 +149,9 @@ Then, in your coding agent:
 ```
 /archflow:onboard
 ```
+
+That is the Claude Code spelling. The README lists
+[the command for each coding agent](https://github.com/AZidan/archflow#quick-start).
 
 It reads, analyzes and proposes; nothing is written until you approve it. The fair test is to run it
 on the repo you were about to write a Spec Kit constitution for, and compare what it finds with what
