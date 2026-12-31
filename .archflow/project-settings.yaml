@@ -18,11 +18,11 @@ stack:
     integration: null
     e2e: null
   ci: "github-actions"            # .github/workflows/{ci,release,traffic-metrics}.yml
-  hosting: "github-pages"         # docs/CNAME + docs/_config.yml (Jekyll) — user-confirmed
+  hosting: "github-pages"         # the site, in the separate archflow-site repository (Jekyll)
   package_manager: null           # no lockfile at repo root
   notes: >-
-    Framework repo: Python is also used (plugin/scripts/*.py, tests/). docs/ is the Jekyll marketing
-    site (archflowai.dev), not an app UI. plugin/dist/ is a prebuilt Studio bundle whose source is in
+    Framework repo: Python is also used (plugin/scripts/*.py, tests/). The marketing site
+    (archflowai.dev) lives in the separate archflow-site repository. plugin/dist/ is a prebuilt Studio bundle whose source is in
     another repo. .archflow/ mirrors plugin/skills/archflow/ byte-for-byte except the dogfood state
     files (DOGFOOD_ONLY in tests/test_mirrors.py).
 

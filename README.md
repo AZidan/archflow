@@ -2,7 +2,7 @@
 
 <a name="archflow"></a>
 <h1>
-  <img src="docs/logo.png" alt="" width="42" height="42" align="absmiddle" />
+  <img src="https://archflowai.dev/logo.png" alt="" width="42" height="42" align="absmiddle" />
   Archflow — Spec-driven development for AI coding agents
 </h1>
 
@@ -31,7 +31,7 @@ npx archflow@latest install
 <div align="center">
 
 <a href="https://archflowai.dev/assets/video/studio-onboard-3x.mp4">
-  <img src="docs/images/studio-onboard.webp" alt="Animation of Archflow Studio onboarding a repository: the agents read the codebase in parallel, and the assistant then summarizes the phase, roadmap and backlog it read out of the code." width="720" />
+  <img src="https://archflowai.dev/images/studio-onboard.webp" alt="Animation of Archflow Studio onboarding a repository: the agents read the codebase in parallel, and the assistant then summarizes the phase, roadmap and backlog it read out of the code." width="720" />
 </a>
 
 *A real repository onboarded in Archflow Studio, shown at 3x speed (67 seconds). Select it to open the video with playback controls.*
@@ -76,7 +76,7 @@ Claude Code runs the agent inside Studio's chat panel. On other hosts, Studio pr
 
 **If Studio does not open,** run your host's spelling of `/archflow:studio status` to see which host and project it resolved, and of `/archflow:doctor` to check the environment.
 
-On Claude Code the plugin marketplace is an alternative to the installer. That, plus requirements, upgrades, removal and troubleshooting, is in the [installation reference](docs/reference/installation.md).
+On Claude Code the plugin marketplace is an alternative to the installer. That, plus requirements, upgrades, removal and troubleshooting, is in the [installation reference](https://archflowai.dev/reference/installation/).
 
 ---
 
@@ -90,7 +90,7 @@ On Claude Code the plugin marketplace is an alternative to the installer. That, 
 
 The first two use `onboard`. The third uses `init`. The spelling for your coding agent is in the [Quick start table](#quick-start).
 
-Onboarding reads your code and proposes planning artifacts: project context, a roadmap, an API contract and design files. It presents them for your approval before writing them, and it does not change your application code. What it detects is a starting point. Code alone cannot establish every original product decision, so you confirm or correct what it found. [How onboarding works](docs/reference/onboarding.md).
+Onboarding reads your code and proposes planning artifacts: project context, a roadmap, an API contract and design files. It presents them for your approval before writing them, and it does not change your application code. What it detects is a starting point. Code alone cannot establish every original product decision, so you confirm or correct what it found. [How onboarding works](https://archflowai.dev/reference/onboarding/).
 
 ---
 
@@ -106,7 +106,7 @@ On Claude Code, Studio's chat runs its own `claude` process; with `STUDIO_MODE=c
 
 The project files travel across tools, so the same roadmap, stories and contracts open on any supported host. Private session histories, hooks and host-specific memory differ by host, and the generic adapter runs roles serially rather than as sub-agents.
 
-Studio is marked beta because features are still landing. It binds to your machine only; see [Privacy and telemetry](#privacy-and-telemetry). Status, stop and port options are in the [command reference](docs/reference/commands.md#archflow-studio).
+Studio is marked beta because features are still landing. It binds to your machine only; see [Privacy and telemetry](#privacy-and-telemetry). Status, stop and port options are in the [command reference](https://archflowai.dev/reference/commands/#archflow-studio).
 
 ---
 
@@ -126,14 +126,14 @@ These are Claude Code commands. Preview the queue and the questions before you s
 
 A parked story stays unresolved and blocks the release until you answer its question. Everything lands on one branch. Autopilot does not merge to `main`, open a pull request or deploy; you review the work and merge it yourself. It does not guarantee a finished release by morning, and your coding agent's model usage is charged as usual.
 
-Read [the overnight guide](https://archflowai.dev/guides/run-claude-code-overnight/) before a first run. The run boundaries are described in the [workflow reference](docs/reference/workflow.md#unattended-runs-with-autopilot).
+Read [the overnight guide](https://archflowai.dev/guides/run-claude-code-overnight/) before a first run. The run boundaries are described in the [workflow reference](https://archflowai.dev/reference/workflow/#unattended-runs-with-autopilot).
 
 ---
 
 ## How it works
 
 <p align="center">
-  <img src="docs/archflow-overview.svg" alt="Archflow overview: specialized agents hand work from strategy and planning, through design and the API contract, to implementation, quality review and launch, with the shared project files in the repository at the center" width="700" />
+  <img src="https://archflowai.dev/archflow-overview.svg" alt="Archflow overview: specialized agents hand work from strategy and planning, through design and the API contract, to implementation, quality review and launch, with the shared project files in the repository at the center" width="700" />
 </p>
 
 Archflow runs five core phases from strategy to launch, followed by on-demand enhancement. Each phase has a small set of specialized agents, a defined output, and ends at a point where you approve the work before the next phase begins.
@@ -160,7 +160,7 @@ Archflow runs five core phases from strategy to launch, followed by on-demand en
 
 <a name="agents"></a>
 
-**Agents.** Each phase dispatches its own roles: `product-strategist` and `feature-planner` in planning, `ux-designer` and `dsl-generator` in design, `api-contract-architect` for the contract, `ui-engineer`, `api-engineer`, `qa-engineer` and `pm-reviewer` in implementation, and so on through launch. The [workflow reference](docs/reference/workflow.md) lists every phase with its agents, completion rules and project types.
+**Agents.** Each phase dispatches its own roles: `product-strategist` and `feature-planner` in planning, `ux-designer` and `dsl-generator` in design, `api-contract-architect` for the contract, `ui-engineer`, `api-engineer`, `qa-engineer` and `pm-reviewer` in implementation, and so on through launch. The [workflow reference](https://archflowai.dev/reference/workflow/) lists every phase with its agents, completion rules and project types.
 
 **Modes.** Every phase ends at your approval in both modes. What differs is how story readiness gates, such as whether a story needs design or a contract first, are handled.
 
@@ -188,7 +188,7 @@ Archflow is files, so the same `.archflow/` state, agents and phases are availab
 
 Studio runs on every host. What does not port is Studio's companion mode, which forks a Claude Code session, and `memory: user` agent memory, which has no equivalent elsewhere.
 
-Each adapter's README lists that host's limits: [Codex](adapters/codex/README.md), [Copilot CLI](adapters/copilot/README.md), [Cursor](adapters/cursor/README.md), [Gemini CLI](adapters/gemini/README.md), [OpenCode](adapters/opencode/README.md) and [generic](adapters/generic/README.md). Install details per host are in the [installation reference](docs/reference/installation.md#hosts). Something off on your host? [Open an issue](https://github.com/AZidan/archflow/issues).
+Each adapter's README lists that host's limits: [Codex](adapters/codex/README.md), [Copilot CLI](adapters/copilot/README.md), [Cursor](adapters/cursor/README.md), [Gemini CLI](adapters/gemini/README.md), [OpenCode](adapters/opencode/README.md) and [generic](adapters/generic/README.md). Install details per host are in the [installation reference](https://archflowai.dev/reference/installation/#hosts). Something off on your host? [Open an issue](https://github.com/AZidan/archflow/issues).
 
 ---
 
@@ -220,7 +220,7 @@ A day of work on one feature, "Add saved addresses", in Claude Code syntax. `S2-
 
 On other hosts the names are the same with that host's prefix, as in the [Quick start table](#quick-start): `$archflow-status` on Codex, `/archflow-status` on Cursor.
 
-The full set, each documented in the [command reference](docs/reference/commands.md):
+The full set, each documented in the [command reference](https://archflowai.dev/reference/commands/):
 
 - **Setting up:** `/archflow:init`, `/archflow:onboard`, `/archflow:design`, `/archflow:setup-mcp`, `/archflow:migrate`
 - **Day to day:** `/archflow:status`, `/archflow:help`, `/archflow:feature`, `/archflow:groom`, `/archflow:contract`, `/archflow:issue`, `/archflow:doctor`, `/archflow:studio`
@@ -240,7 +240,7 @@ The full set, each documented in the [command reference](docs/reference/commands
 
 <a name="supply-chain"></a>
 
-The event fields and exclusions, the hooks, local processes and the pinned supply chain are detailed in [Privacy and security](docs/reference/privacy-and-security.md). Security reports go through [SECURITY.md](SECURITY.md).
+The event fields and exclusions, the hooks, local processes and the pinned supply chain are detailed in [Privacy and security](https://archflowai.dev/reference/privacy-and-security/). Security reports go through [SECURITY.md](SECURITY.md).
 
 ---
 
@@ -256,12 +256,12 @@ The event fields and exclusions, the hooks, local processes and the pinned suppl
 
 **Reference**
 
-- [Installation](docs/reference/installation.md): requirements, install options, hosts, upgrades and removal
-- [Workflow](docs/reference/workflow.md): phases, agents, modes, project types and Autopilot
-- [Onboarding](docs/reference/onboarding.md): the three starting points and what onboarding does
-- [Commands](docs/reference/commands.md): every command, and the Studio options
-- [Project structure](docs/reference/project-structure.md): Git workflow, key artifacts and the project tree
-- [Privacy and security](docs/reference/privacy-and-security.md): telemetry, hooks, local processes and supply chain
+- [Installation](https://archflowai.dev/reference/installation/): requirements, install options, hosts, upgrades and removal
+- [Workflow](https://archflowai.dev/reference/workflow/): phases, agents, modes, project types and Autopilot
+- [Onboarding](https://archflowai.dev/reference/onboarding/): the three starting points and what onboarding does
+- [Commands](https://archflowai.dev/reference/commands/): every command, and the Studio options
+- [Project structure](https://archflowai.dev/reference/project-structure/): Git workflow, key artifacts and the project tree
+- [Privacy and security](https://archflowai.dev/reference/privacy-and-security/): telemetry, hooks, local processes and supply chain
 
 ---
 
@@ -272,7 +272,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for setup, the mirrored-tree rule, how to
 <details>
 <summary><strong>Repository layout</strong></summary>
 
-Archflow is distributed as a Claude Code plugin marketplace, and for other hosts as generated adapter packages that `npx archflow@latest install` copies into a project. The plugin contains all framework code; your project only stores state files. The layout of a project that uses Archflow is in [Project structure](docs/reference/project-structure.md).
+Archflow is distributed as a Claude Code plugin marketplace, and for other hosts as generated adapter packages that `npx archflow@latest install` copies into a project. The plugin contains all framework code; your project only stores state files. The layout of a project that uses Archflow is in [Project structure](https://archflowai.dev/reference/project-structure/).
 
 ```
 archflow/

@@ -532,11 +532,8 @@ def test_dry_run_gitignore_verb_matches_the_real_run(target, existing, verb):
     assert line in real.stdout, real.stdout
 
 
-def test_the_guide_and_site_name_the_generic_host():
-    """I-2: the generic AGENTS.md package ships `$archflow-studio`; the docs that list Studio's
-    forward-mode hosts must say so."""
-    guide = (REPO / "docs" / "guides" / "studio.md").read_text()
-    (row,) = [l for l in guide.splitlines() if l.startswith("| ") and "`$archflow-studio`" in l]
-    assert "AGENTS.md" in row
+def test_the_readme_names_the_generic_host():
+    """I-2: the generic AGENTS.md package ships `$archflow-studio`; the README paragraph that
+    lists Studio's forward-mode hosts must say so. The same checks on the Studio guide and the
+    homepage live in the archflow-site repository."""
     assert "AGENTS.md" in [p for p in (REPO / "README.md").read_text().split("\n\n") if "forward mode: you compose" in p][0]
-    assert "AGENTS.md + Agent Skills agent composes each prompt" in (REPO / "docs" / "index.html").read_text()
