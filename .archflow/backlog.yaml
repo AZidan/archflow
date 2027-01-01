@@ -40,6 +40,12 @@ epics:
         priority: Low
         status: backlog
         description: "Report token and cost per story and per autopilot run (proposed)."
+      - id: S3-09
+        title: "Review loop that converges: rebuild a part that fails twice, run only impacted tests"
+        priority: High
+        status: backlog
+        target: review-loop
+        description: "Stop patch-and-re-review cycles without handing the story back to the user. (1) When a second review fails on the same part of a story, the builder stops patching: it lists every failing case found so far, replaces the approach for that part and tests all the cases together. (2) The next review covers only that part, against the whole list. (3) If it still fails, only that part moves to its own story with its acceptance criteria and open issues, and the rest of the story finishes; no open blocking issue is ever accepted, and the user is never asked to accept the story as is or to fix it. Applies to code review, QA and acceptance, in Phase 3 and autopilot (where a story now fails once max_qa_retries runs out). (4) Each story runs only the tests for the areas it changes, as the default for every agent instead of a rule the user repeats per run; the full suite runs once per batch or release, and for a story that touches shared code. To settle in grooming: how 'the same part' is recorded in issues[], and how impacted tests are found per stack."
   - id: E4
     stories:
       - id: S4-05
