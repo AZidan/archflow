@@ -51,7 +51,7 @@ videos/
 # Agent scratch output
 Claude outputs/
 
-# Stray duplicate of docs/logo.png, which is the tracked one
+# Stray copy of the logo. The tracked one moved to the archflow-site repository with the site.
 /logo.png
 
 # macOS

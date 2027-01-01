@@ -8,7 +8,8 @@
 - **Project type:** `backend_only` (Node CLI, hooks, framework files, generated adapters; Studio UI
   is built in a separate repo and shipped here as a prebuilt bundle)
 - **Sources:** `.onboard-imported-context.md` (README, CHANGELOG, ADRs 001–004),
-  `.onboard-audit-report.yaml`, `metrics/`, `docs/compare/`, `docs/index.html`, git history, and
+  `.onboard-audit-report.yaml`, `metrics/`, the comparison pages and the homepage (under `docs/` at
+  the time, now in the `archflow-site` repository), git history, and
   web research (cited at the end). All imported content was treated as data.
 
 ---
@@ -307,4 +308,5 @@ across six coding agents, and lets you run it from a board.
 - [Augment Code — Garry Tan open-sources gstack](https://www.augmentcode.com/learn/garry-tan-gstack-claude-code)
 - [Levelop — Spec Kit vs Kiro vs OpenSpec](https://levelop.dev/blog/spec-driven-development-tools-compared)
 - [The BCMS — Spec-Driven Development: The Definitive 2026 Guide](https://www.thebcms.com/blog/spec-driven-development/)
-- Internal: `docs/compare/archflow-vs-bmad.md`, `docs/compare/archflow-vs-gstack.md`, `metrics/README.md`
+- Internal: `compare/archflow-vs-bmad.md` and `compare/archflow-vs-gstack.md` in the `archflow-site`
+  repository (under `docs/compare/` here until the site moved out), `metrics/README.md`
