@@ -67,9 +67,9 @@ jobs:
           print("all frontmatter valid")
           PY
 
-      # docs/ is the GitHub Pages source. A working doc committed there publishes
-      # to archflowai.dev on the next build — a security backlog nearly did.
-      - name: Nothing internal reaches the site
+      # This repository is public. A working doc committed under docs/ is readable
+      # by everyone, and a security backlog nearly was.
+      - name: Nothing internal is tracked, and the README matches the commands
         run: python -m pytest tests/test_site_publishing.py -q
 
       - name: Mirrored trees are identical

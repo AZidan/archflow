@@ -2,7 +2,8 @@
 
 test_command_registration.py already guards help.md against plugin/commands/ and the status trim.
 These cover the acceptance criteria it does not reach: telemetry recognising help on every host,
-every adapter generating help, and the site and docs guides listing it.
+every adapter generating help. The checks on the site and its guides moved with the
+site to the archflow-site repository.
 
 Nothing here reaches PostHog: the hook runs with the sink helpers from test_telemetry.py.
 """
@@ -25,7 +26,6 @@ from test_telemetry import (  # noqa: F401  (home, project are fixtures)
 REPO = Path(__file__).resolve().parent.parent
 COMMANDS = REPO / "plugin" / "commands"
 ADAPTERS = REPO / "adapters"
-DOCS = REPO / "docs"
 
 
 def shipped():
@@ -143,36 +143,3 @@ def test_the_claude_code_help_still_lists_studio():
 def test_every_adapters_help_lists_studio(host):
     """S6-04: Studio runs on every host (forward mode off Claude Code), so every help lists it."""
     assert "studio" in host_help_list(host), f"{host} help does not list studio"
-
-
-# --------------------------------------------------------------------------
-# Site and docs guides
-# --------------------------------------------------------------------------
-
-def site_commands_section():
-    html = (DOCS / "index.html").read_text()
-    start = html.index("Plus the rest")
-    # the featured command cards sit just above the "Plus the rest" line, in the same section
-    section_start = html.rfind("<section", 0, start)
-    section_end = html.index("</section>", start)
-    return html[section_start:section_end]
-
-
-def test_site_names_every_shipped_command():
-    section = site_commands_section()
-    named = set(re.findall(r"/archflow:([a-z][a-z-]*)", section))
-    named |= set(re.findall(r'font-mono text-xs">([a-z][a-z-]*)<', section))
-    missing = sorted(set(shipped()) - named)
-    assert not missing, f"docs/index.html commands section omits: {missing}"
-
-
-def test_site_states_no_total_command_count():
-    html = (DOCS / "index.html").read_text()
-    words = r"(?:\d+|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty)"
-    hits = re.findall(rf"\b{words}\s+(?:slash\s+)?commands\b", html, re.I)
-    assert not hits, f"docs/index.html states a command count, which drifts: {hits}"
-
-
-@pytest.mark.parametrize("guide", ["new-project.md", "existing-codebase.md"])
-def test_getting_started_guides_point_at_help(guide):
-    assert "/archflow:help" in (DOCS / "guides" / guide).read_text()
